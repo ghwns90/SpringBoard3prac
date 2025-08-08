@@ -1,0 +1,169 @@
+package com.board.Users.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.board.Users.domain.UserDTO;
+import com.board.Users.mapper.UserMapper;
+
+@Controller
+@RequestMapping("/Users")
+public class UserController {
+	
+	@Autowired
+	private UserMapper userMapper;	
+	
+	// 리스트 뿌려주기
+	@RequestMapping("/List")
+	public String list(Model model) {
+		
+		List<UserDTO> userList = userMapper.getUserList();
+	
+		model.addAttribute("userList", userList);
+		
+		return "users/list";
+		
+	}
+	
+	// 가입페이지
+	@RequestMapping("/AddForm")
+	public String addForm() {	
+		return "users/add";
+	}
+	
+	// 가입
+	@RequestMapping("/Add")
+	public String add(UserDTO dto) {
+		
+		userMapper.userAdd(dto);
+		
+		return "redirect:/Users/List";
+	}
+	
+	// 삭제
+	@RequestMapping("/Delete")
+	public String delete(UserDTO dto) {
+		
+		userMapper.userDelete(dto);
+		
+		return "redirect:/Users/List";
+	}	
+	
+	// 수정페이지
+	@RequestMapping("/UpdateForm")
+	public String updateForm(UserDTO dto, Model model) {
+		
+		UserDTO userDTO = userMapper.getUser(dto);
+		
+		model.addAttribute("dto", userDTO);
+		
+		return "users/update";
+	}
+	
+	// 수정
+	@RequestMapping("/Update")
+	public String update(UserDTO dto) {
+		
+		userMapper.userUpdate(dto);
+		
+		return "redirect:/Users/List";
+	}
+	
+	
+	
+	
+	
+	
+	
+/*
+	@Autowired
+	private  MenuMapper   menuMapper;
+	
+	@RequestMapping("/Menus/List")
+	public  String  list( Model model ) {
+		
+		List<MenuDTO>  menuList   = menuMapper.getMenuList();
+		System.out.println( menuList );
+		
+		//                 key(jstl)   value
+		model.addAttribute("menuList", menuList);   
+		
+		return "menus/list";
+		// src/main/webapp/WEB-INF/views/menus/list.jsp  
+	}
+	
+	@RequestMapping("/Menus/WriteForm")
+	public  String  writeForm() {
+		return "menus/write";
+	}
+	
+	@RequestMapping("/Menus/WriteForm2")
+	public String writeForm2() {
+		return "menus/write2";
+	}
+	
+	@RequestMapping("/Menus/Write")
+	public  String  write( MenuDTO menuDTO ) {
+		
+		menuMapper.insertMenu( menuDTO );
+			
+		//return "menus/list";		// re.forward(request, response)
+		return   "redirect:/Menus/List";	// response.sendRedirect()
+	}
+	
+	@RequestMapping("/Menus/Write2")
+	public String write2( MenuDTO menuDTO ) {
+		
+		// menu_name 만 넘어온
+		System.out.println( menuDTO );
+		
+		// 메뉴 추가
+		menuMapper.insertMenu2(menuDTO);
+		
+		return "redirect:/Menus/List";
+	}
+	
+	//http://localhost:9090/Menus/Delete?menu_id=MENU01
+	@RequestMapping("/Menus/Delete")
+	public String delete( MenuDTO menuDTO ) {
+		
+		System.out.println(menuDTO);
+		menuMapper.deleteMenu(menuDTO);
+		
+		return "redirect:/Menus/List";
+	}
+	
+	@RequestMapping("/Menus/UpdateForm")
+	public String updateForm( MenuDTO menuDTO, Model model ) {
+		
+		// 넘어온 정보(?menu_id="")로 수정할 정보를 조회
+		MenuDTO menu = menuMapper.getMenu(menuDTO);
+		System.out.println(menu);
+		// 조회한 정보를 update.jsp에 보낸다
+		model.addAttribute("menu", menu);
+		
+		return "menus/update";	//menus/update.jsp
+	}
+	
+	@RequestMapping("/Menus/Update")
+	public String update( MenuDTO menuDTO ) {
+		// 넘어온 정보 확인
+		System.out.println("넘어온 정보 : " + menuDTO);
+		
+		// 수정하러 가기
+		menuMapper.update(menuDTO);
+		
+		return "redirect:/Menus/List";
+	}
+	
+*/	
+}
+
+
+
+
